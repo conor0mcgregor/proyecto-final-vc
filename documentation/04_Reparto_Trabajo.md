@@ -1,16 +1,25 @@
 # 04 · Reparto de trabajo
 
-El repositorio mantiene tres áreas propuestas para el grupo:
+Asignación hecha al azar.
 
-| Área | Contenido |
+| | Oussama: datos y evaluación | Sergio: visión | Joel: analítica |
+|---|---|---|---|
+| Código | `services/video`: lectura, muestreo de fotogramas, marcado de mesas | `services/vision`: detección y seguimiento de personas | `services/analytics`: asociación persona-mesa, ocupación, estadísticas |
+| Además | Organizar la grabación y calcular métricas | Comparar modelos y analizar oclusiones | Vídeo de salida con las mesas coloreadas |
+| Memoria | Datos y evaluación | Detección y seguimiento | Método de ocupación y resultados |
+
+Tareas comunes: grabar, anotar la verdad de referencia (un tercio cada uno),
+preparar la presentación y revisar el código de otra persona.
+
+## Intercambios entre módulos
+
+| De → a | Datos |
 |---|---|
-| Vídeo | lectura, preparación y configuración de entrada |
-| Visión | detección y seguimiento de personas |
-| Analítica | mesas, ocupación y resultados |
+| video → vision | fotograma e instante de tiempo |
+| vision → analytics | instante, identificador de persona y caja |
+| video → analytics | polígono de cada mesa |
 
-Los nombres de integrantes y tareas definitivos deben asignarse cuando se
-inicie la implementación. No se debe interpretar la estructura actual como un
-reparto cerrado de un sistema ya construido.
+El formato exacto se acuerda la primera semana.
 
 ## Coordinación
 

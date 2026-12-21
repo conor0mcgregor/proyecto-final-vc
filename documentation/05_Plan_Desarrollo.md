@@ -1,28 +1,17 @@
 # 05 · Plan de desarrollo
 
-## Fase 1 · Alcance y datos
+Entrega prevista: en torno al 20 de enero de 2027.
 
-- confirmar el enunciado y los criterios académicos;
-- elegir una única entrada de vídeo y su formato;
-- definir qué debe producir el primer prototipo.
+| Fechas | Objetivo |
+|---|---|
+| 21–27 dic | Acordar los formatos entre módulos y grabar un vídeo corto de prueba |
+| 28 dic – 3 ene | Cada módulo funciona por separado; grabar los vídeos definitivos |
+| 4–10 ene | Integración de principio a fin y anotación |
+| 11–17 ene | Evaluación, corrección de errores y memoria |
+| 18–20 ene | Presentación y margen para imprevistos |
 
-## Fase 2 · Prototipo mínimo
+## Datos
 
-- implementar lectura de vídeo;
-- integrar una detección básica;
-- comprobar la ejecución de extremo a extremo en una grabación pequeña.
-
-## Fase 3 · Ocurrencia de mesas
-
-- definir mesas o zonas de interés;
-- asociar personas a zonas;
-- aplicar una regla temporal sencilla para ocupación.
-
-## Fase 4 · Evaluación y entrega
-
-- seleccionar métricas acordes al prototipo;
-- preparar datos anotados o casos de prueba pequeños;
-- medir resultados, documentar fallos y limitar conclusiones.
-
-No se deben crear fases ni artefactos adicionales mientras no exista una
-necesidad concreta.
+Grabación propia: 2 o 3 vídeos de 20 a 30 minutos con cámara fija y elevada,
+con permiso del local y de las personas que aparezcan. Alternativa: una escena
+preparada con 3 o 4 mesas. Los vídeos no se suben al repositorio.

@@ -1,7 +1,2 @@
-# Computer Vision Service (INT2). Informativo: la fuente de verdad es environment.yml.
-numpy
-opencv-python
+opencv-python>=4.9
 ultralytics>=8.3
-pandas
-jsonschema>=4.18
-referencing

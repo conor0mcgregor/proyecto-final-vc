@@ -1,8 +1,0 @@
-{
-  "_comment": "Estado de cada tarea: pending | in_progress | done. Cada integrante edita solo las líneas de sus tareas (prefijos VID/DSH = INT1, CV = INT2, ANA = INT3). Las tareas SHR las actualiza su responsable principal. Después ejecutar: python documentation/tools/build_docs.py",
-  "VID-01": "pending", "VID-02": "pending", "VID-03": "pending", "VID-04": "pending", "VID-06": "pending", "VID-07": "pending", "VID-08": "pending",
-  "DSH-01": "pending", "DSH-02": "pending", "DSH-03": "pending", "DSH-04": "pending", "DSH-05": "pending",
-  "CV-01": "pending", "CV-02": "pending", "CV-03": "pending", "CV-04": "pending", "CV-05": "pending", "CV-06": "pending", "CV-07": "pending", "CV-08": "pending", "CV-09": "pending", "CV-10": "pending", "CV-11": "pending",
-  "ANA-01": "pending", "ANA-02": "pending", "ANA-03": "pending", "ANA-04": "pending", "ANA-05": "pending", "ANA-06": "pending", "ANA-07": "pending", "ANA-08": "pending", "ANA-09": "pending", "ANA-10": "pending", "ANA-11": "pending",
-  "SHR-01": "pending", "SHR-02": "pending", "SHR-03": "pending", "SHR-04": "pending", "SHR-05": "pending"
-}

@@ -1,19 +1,6 @@
-# Sustituye INT1/INT2/INT3 por los usuarios de GitHub de cada integrante y descomenta.
-# (Se deja comentado a propósito: un usuario inexistente invalida el fichero.)
-# Regla de PR: el dueño del directorio revisa los cambios que lo tocan (documentation/05 §6.3).
+# Sustituir los placeholders por los usuarios de GitHub y descomentar las reglas
+# cuando se haya asignado el equipo.
 
-# /services/video/        @INT1
-# /dashboard/             @INT1
-# /data/videos/           @INT1
-# /data/configs/          @INT1
-
-# /services/vision/       @INT2
-# /scripts/               @INT2
-# /tests/integration/     @INT2
-
-# /services/analytics/    @INT3
-# /data/fixtures/         @INT3
-
-# Contratos: requieren la revisión de los tres (productor y consumidores).
-# /contracts/             @INT1 @INT2 @INT3
-# /tests/contracts/       @INT3
+# /services/video/ @usuario-video
+# /services/vision/ @usuario-vision
+# /services/analytics/ @usuario-analitica

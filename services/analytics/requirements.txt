@@ -1,6 +1,1 @@
-# Occupancy & Analytics Service (INT3). Informativo: la fuente de verdad es environment.yml.
-# Sin OpenCV ni YOLO: trabaja solo con ficheros de contrato.
-numpy
-pandas
-jsonschema>=4.18
-referencing
+# Añadir aquí únicamente dependencias necesarias al implementar el módulo.

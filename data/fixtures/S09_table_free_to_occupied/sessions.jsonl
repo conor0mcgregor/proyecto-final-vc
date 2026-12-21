@@ -1,1 +1,0 @@
-{"schema_version":"1.0","video_id":"s09_table_free_to_occupied","session_id":"s09_table_free_to_occupied-T4-S1","table_id":4,"start_ms":30200,"end_ms":80000,"duration_ms":49800,"start_censored":false,"end_censored":true,"people":{"max":2,"mean":2.0,"timeline":[{"timestamp_ms":30200,"count":2}]},"track_ids":[1,2]}

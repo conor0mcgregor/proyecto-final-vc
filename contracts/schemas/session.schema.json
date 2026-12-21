@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://restaurantvision.local/contracts/v1/session.schema.json",
+  "title": "C6 · OccupancySession (una línea de sessions.jsonl)",
+  "description": "Productor: Occupancy & Analytics Service (INT3). Una sesión = periodo continuo de ocupación confirmada de una mesa. Tiempos acotados a la ventana de análisis; los indicadores *_censored señalan sesiones que empiezan antes o terminan después de la ventana.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "video_id", "session_id", "table_id", "start_ms", "end_ms", "duration_ms", "start_censored", "end_censored", "people"],
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
+    "video_id": { "$ref": "common.schema.json#/$defs/video_id" },
+    "session_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*-T[0-9]+-S[0-9]+$", "description": "<video_id>-T<table_id>-S<n>, n desde 1 por mesa." },
+    "table_id": { "$ref": "common.schema.json#/$defs/table_id" },
+    "start_ms": { "$ref": "common.schema.json#/$defs/timestamp_ms", "description": "Inicio RETROFECHADO a la primera evidencia (entrada en possible_occupancy), o inicio de la ventana si start_censored." },
+    "end_ms": { "$ref": "common.schema.json#/$defs/timestamp_ms", "description": "Fin RETROFECHADO a la última evidencia (entrada en possible_release), o fin de la ventana si end_censored." },
+    "duration_ms": { "$ref": "common.schema.json#/$defs/duration_ms", "description": "end_ms - start_ms. Cota inferior si hay censura." },
+    "start_censored": { "type": "boolean" },
+    "end_censored": { "type": "boolean" },
+    "people": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max", "mean", "timeline"],
+      "properties": {
+        "max": { "type": "integer", "minimum": 0 },
+        "mean": { "type": "number", "minimum": 0, "description": "Media ponderada por tiempo." },
+        "timeline": {
+          "description": "Cambios confirmados del número de clientes durante la sesión.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["timestamp_ms", "count"],
+            "properties": {
+              "timestamp_ms": { "$ref": "common.schema.json#/$defs/timestamp_ms" },
+              "count": { "type": "integer", "minimum": 0 }
+            }
+          }
+        }
+      }
+    },
+    "track_ids": {
+      "type": "array",
+      "items": { "$ref": "common.schema.json#/$defs/track_id" },
+      "uniqueItems": true,
+      "description": "Tracks asociados en algún momento (solo diagnóstico; no son personas únicas)."
+    }
+  }
+}

@@ -1,0 +1,22 @@
+name: VC_PF
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  - numpy>=1.26
+  - pandas>=2.1
+  - matplotlib>=3.8
+  - plotly>=5.18
+  - pytest>=8
+  - jupyter
+  - pip:
+      # Una sola variante de OpenCV (no mezclar con -headless ni -contrib).
+      - opencv-python>=4.9
+      - ultralytics>=8.3
+      - streamlit>=1.35
+      - jsonschema>=4.18
+      - referencing
+# Para GPU NVIDIA, instalar PyTorch con CUDA después de este fichero (ver documentation/07 §4).
+# Versiones exactas de una instalación que funciona: environment.lock.txt (se genera, ver documentation/07 §7).

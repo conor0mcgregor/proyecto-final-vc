@@ -1,0 +1,17 @@
+{
+  "scenario": "S05_passersby_near_tables",
+  "description": "Tres personas caminan junto a las mesas sin sentarse: no debe haber ocupación.",
+  "difficulty": "medium",
+  "tolerance_ms": 15000,
+  "tolerance_note": "Analytics confirma con retraso: comparar inicio/fin de sesión con esta tolerancia.",
+  "expected_sessions": [],
+  "tables_free_throughout": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "notes": [
+    "Cada persona permanece 1-3 s dentro de zonas de asiento."
+  ]
+}

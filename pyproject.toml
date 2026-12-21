@@ -1,0 +1,17 @@
+# Configuración común del repositorio. NO empaqueta nada: solo fija cómo se ejecutan las pruebas
+# para que `pytest` funcione desde la raíz sin instalar los servicios.
+[tool.pytest.ini_options]
+minversion = "7.0"
+testpaths = ["tests", "services"]
+pythonpath = [
+    ".",                       # paquete compartido `contracts`
+    "services/video/src",      # vc_video      (INT1)
+    "services/vision/src",     # vc_vision     (INT2)
+    "services/analytics/src",  # vc_analytics  (INT3)
+    "dashboard/src",           # vc_dashboard  (INT1)
+]
+markers = [
+    "integration: prueba de integración entre servicios (necesita datos reales o modelos).",
+    "slow: prueba lenta (modelos, vídeo real).",
+]
+addopts = "-ra"

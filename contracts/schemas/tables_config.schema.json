@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://restaurantvision.local/contracts/v1/tables_config.schema.json",
+  "title": "C2 · TablesConfig (tables.json)",
+  "description": "Productor: editor de mesas (VID-03, INT1). Consumidores: Analytics, Dashboard/Renderer. Geometría de mesas definida una vez sobre un fotograma de referencia (cámara fija).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "video_id", "reference_frame", "tables"],
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
+    "video_id": { "$ref": "common.schema.json#/$defs/video_id" },
+    "reference_frame": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["frame_id", "width", "height"],
+      "properties": {
+        "frame_id": { "$ref": "common.schema.json#/$defs/frame_id" },
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 },
+        "image_path": { "type": ["string", "null"], "description": "Imagen de referencia (NO se versiona: puede contener personas)." }
+      }
+    },
+    "tables": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["table_id", "capacity", "table_polygon"],
+        "properties": {
+          "table_id": { "$ref": "common.schema.json#/$defs/table_id" },
+          "label": { "type": "string" },
+          "capacity": { "type": "integer", "minimum": 1 },
+          "table_polygon": {
+            "$ref": "common.schema.json#/$defs/polygon",
+            "description": "Superficie física de la mesa."
+          },
+          "seat_zones": {
+            "description": "Zonas donde se sitúa el punto ancla (p. ej. punto inferior central de la bbox) de una persona sentada. Si faltan, Analytics usa table_polygon dilatado por association_margin.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["seat_id", "polygon"],
+              "properties": {
+                "seat_id": { "type": "integer", "minimum": 1 },
+                "polygon": { "$ref": "common.schema.json#/$defs/polygon" }
+              }
+            }
+          },
+          "association_margin": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 0.5,
+            "description": "Dilatación (fracción del lado normalizado) de table_polygon cuando no hay seat_zones."
+          }
+        }
+      }
+    },
+    "exclusion_zones": {
+      "description": "Zonas en las que una persona no se considera cliente de ninguna mesa (pasillos, barra de servicio, entrada).",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["zone_id", "kind", "polygon"],
+        "properties": {
+          "zone_id": { "type": "integer", "minimum": 1 },
+          "kind": { "enum": ["corridor", "staff_area", "entrance", "other"] },
+          "polygon": { "$ref": "common.schema.json#/$defs/polygon" }
+        }
+      }
+    },
+    "created_at": { "$ref": "common.schema.json#/$defs/iso_datetime" },
+    "created_by": { "type": "string" }
+  }
+}

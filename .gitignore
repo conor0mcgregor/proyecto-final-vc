@@ -1,0 +1,63 @@
+# --- Datos pesados o con personas: NO se versionan (ver documentation/08 §5) ---
+data/videos/*
+!data/videos/FICHAS.md
+!data/videos/README.md
+data/samples/*
+!data/samples/README.md
+data/outputs/*
+!data/outputs/README.md
+data/ground_truth/*
+!data/ground_truth/README.md
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+
+# Imágenes y fotogramas (pueden contener personas identificables)
+*.jpg
+*.jpeg
+*.png
+*.bmp
+*.tif
+*.tiff
+# Excepción: figuras de documentación sin personas
+!documentation/figures/*.png
+
+# Modelos y pesos
+*.pt
+*.pth
+*.onnx
+*.engine
+*.weights
+runs/
+
+# Bases de datos generadas
+*.sqlite
+*.sqlite3
+*.db
+
+# Entornos y caché de Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+*.egg-info/
+build/
+dist/
+.coverage
+htmlcov/
+
+# Editor / SO
+.idea/workspace.xml
+.idea/shelf/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Temporales
+*.tmp
+*.log

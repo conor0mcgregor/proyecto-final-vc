@@ -1,0 +1,25 @@
+{
+  "scenario": "S07_temporary_occlusion",
+  "description": "Mesa 1 con 2 clientes; uno queda ocluido 8 s y su track cambia de ID al reaparecer.",
+  "difficulty": "medium",
+  "tolerance_ms": 15000,
+  "tolerance_note": "Analytics confirma con retraso: comparar inicio/fin de sesión con esta tolerancia.",
+  "expected_sessions": [
+    {
+      "table_id": 1,
+      "start_ms": 0,
+      "end_ms": 80000,
+      "start_censored": true,
+      "end_censored": true,
+      "max_people": 2
+    }
+  ],
+  "tables_free_throughout": [
+    2,
+    3,
+    4
+  ],
+  "notes": [
+    "La mesa no debe liberarse. raw_people_count baja a 1 durante la oclusión; el track_id 2 pasa a 20."
+  ]
+}

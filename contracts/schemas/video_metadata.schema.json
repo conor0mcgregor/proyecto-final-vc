@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://restaurantvision.local/contracts/v1/video_metadata.schema.json",
+  "title": "C1 · VideoMetadata (video_metadata.json)",
+  "description": "Productor: Video Processing Service (INT1). Consumidores: Vision, Analytics, Dashboard. Describe el vídeo origen y el flujo de fotogramas que Vision debe analizar.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "video_id", "source", "analysis"],
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
+    "video_id": { "$ref": "common.schema.json#/$defs/video_id" },
+    "source": {
+      "description": "Vídeo origen tal como se recibió. Es la referencia de numeración de fotogramas y de tiempo.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "fps", "frame_count", "width", "height", "duration_ms", "fps_is_constant"],
+      "properties": {
+        "path": { "$ref": "common.schema.json#/$defs/relpath" },
+        "fps": { "type": "number", "exclusiveMinimum": 0, "description": "Fotogramas por segundo nominales (CFR)." },
+        "frame_count": { "type": "integer", "minimum": 1 },
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 },
+        "duration_ms": { "$ref": "common.schema.json#/$defs/duration_ms" },
+        "fps_is_constant": {
+          "type": "boolean",
+          "description": "Resultado de la comprobación CFR de VID-01. Si es false, analysis.stream_kind debe ser 'prepared' (vídeo normalizado a CFR)."
+        },
+        "codec": { "type": ["string", "null"] },
+        "sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "analysis": {
+      "description": "Flujo de fotogramas que Vision debe leer. La numeración de fotogramas del flujo es IDÉNTICA a la del vídeo origen.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stream_path", "stream_kind", "frame_stride", "start_frame", "end_frame", "preprocessing"],
+      "properties": {
+        "stream_path": { "$ref": "common.schema.json#/$defs/relpath" },
+        "stream_kind": { "enum": ["original", "prepared"] },
+        "frame_stride": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Se analizan los fotogramas f con start_frame <= f <= end_frame y (f - start_frame) % frame_stride == 0."
+        },
+        "start_frame": { "$ref": "common.schema.json#/$defs/frame_id" },
+        "end_frame": {
+          "description": "Último fotograma analizable (inclusive). null = hasta el final.",
+          "oneOf": [{ "$ref": "common.schema.json#/$defs/frame_id" }, { "type": "null" }]
+        },
+        "preprocessing": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["profile_id", "steps"],
+          "properties": {
+            "profile_id": { "type": ["string", "null"], "description": "null si no hay preprocesado." },
+            "steps": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["name", "params"],
+                "properties": {
+                  "name": { "type": "string", "minLength": 1 },
+                  "params": { "type": "object" }
+                }
+              }
+            }
+          }
+        },
+        "width": { "type": "integer", "minimum": 1, "description": "Ancho del flujo (si difiere del origen; mismo aspect ratio)." },
+        "height": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "recording": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "camera_fixed": { "type": "boolean" },
+        "recording_start_iso": {
+          "oneOf": [{ "$ref": "common.schema.json#/$defs/iso_datetime" }, { "type": "null" }],
+          "description": "Hora real de inicio de la grabación, si se conoce. Sin ella no se etiquetan 'horas punta' reales."
+        },
+        "notes": { "type": "string" }
+      }
+    },
+    "provenance": {
+      "description": "Origen y derechos de uso del vídeo (ver SHR-03).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rights_basis"],
+      "properties": {
+        "rights_basis": { "enum": ["own_recording_with_consent", "owner_permission", "open_licence", "synthetic_fixture", "unknown"] },
+        "licence": { "type": ["string", "null"] },
+        "source_url": { "type": ["string", "null"] },
+        "contains_identifiable_people": { "type": "boolean" }
+      }
+    },
+    "created_at": { "$ref": "common.schema.json#/$defs/iso_datetime" },
+    "created_by": { "type": "string" }
+  }
+}

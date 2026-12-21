@@ -1,0 +1,23 @@
+{
+  "scenario": "S02_one_client",
+  "description": "Un cliente entra, se sienta en la mesa 1 y se marcha.",
+  "difficulty": "easy",
+  "tolerance_ms": 15000,
+  "tolerance_note": "Analytics confirma con retraso: comparar inicio/fin de sesión con esta tolerancia.",
+  "expected_sessions": [
+    {
+      "table_id": 1,
+      "start_ms": 10000,
+      "end_ms": 70000,
+      "start_censored": false,
+      "end_censored": false,
+      "max_people": 1
+    }
+  ],
+  "tables_free_throughout": [
+    2,
+    3,
+    4
+  ],
+  "notes": []
+}

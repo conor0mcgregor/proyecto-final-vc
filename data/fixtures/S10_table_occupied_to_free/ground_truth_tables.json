@@ -1,0 +1,142 @@
+{
+  "schema_version": "1.0",
+  "video_id": "s10_table_occupied_to_free",
+  "annotation": {
+    "protocol_version": "fixture-1",
+    "annotators": [
+      "fixture_generator"
+    ],
+    "origin": "synthetic_fixture",
+    "notes": "Verdad conocida por construcción del escenario simulado."
+  },
+  "windows": [
+    {
+      "start_ms": 0,
+      "end_ms": 80000
+    }
+  ],
+  "tables": [
+    {
+      "table_id": 1,
+      "intervals": [
+        {
+          "start_ms": 0,
+          "end_ms": 50000,
+          "state": "occupied",
+          "people_count": 2
+        },
+        {
+          "start_ms": 50000,
+          "end_ms": 52000,
+          "state": "occupied",
+          "people_count": 1
+        },
+        {
+          "start_ms": 52000,
+          "end_ms": 80000,
+          "state": "free",
+          "people_count": 0
+        }
+      ]
+    },
+    {
+      "table_id": 2,
+      "intervals": [
+        {
+          "start_ms": 0,
+          "end_ms": 80000,
+          "state": "free",
+          "people_count": 0
+        }
+      ]
+    },
+    {
+      "table_id": 3,
+      "intervals": [
+        {
+          "start_ms": 0,
+          "end_ms": 80000,
+          "state": "free",
+          "people_count": 0
+        }
+      ]
+    },
+    {
+      "table_id": 4,
+      "intervals": [
+        {
+          "start_ms": 0,
+          "end_ms": 80000,
+          "state": "free",
+          "people_count": 0
+        }
+      ]
+    }
+  ],
+  "people_visible_samples": [
+    {
+      "timestamp_ms": 0,
+      "count": 2
+    },
+    {
+      "timestamp_ms": 5000,
+      "count": 2
+    },
+    {
+      "timestamp_ms": 10000,
+      "count": 2
+    },
+    {
+      "timestamp_ms": 15000,
+      "count": 2
+    },
+    {
+      "timestamp_ms": 20000,
+      "count": 2
+    },
+    {
+      "timestamp_ms": 25000,
+      "count": 2
+    },
+    {
+      "timestamp_ms": 30000,
+      "count": 2
+    },
+    {
+      "timestamp_ms": 35000,
+      "count": 2
+    },
+    {
+      "timestamp_ms": 40000,
+      "count": 2
+    },
+    {
+      "timestamp_ms": 45000,
+      "count": 2
+    },
+    {
+      "timestamp_ms": 50000,
+      "count": 2
+    },
+    {
+      "timestamp_ms": 55000,
+      "count": 2
+    },
+    {
+      "timestamp_ms": 60000,
+      "count": 1
+    },
+    {
+      "timestamp_ms": 65000,
+      "count": 0
+    },
+    {
+      "timestamp_ms": 70000,
+      "count": 0
+    },
+    {
+      "timestamp_ms": 75000,
+      "count": 0
+    }
+  ]
+}

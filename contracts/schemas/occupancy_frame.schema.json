@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://restaurantvision.local/contracts/v1/occupancy_frame.schema.json",
+  "title": "C5 · OccupancyFrame (una línea de occupancy.jsonl)",
+  "description": "Productor: Occupancy & Analytics Service (INT3). Consumidores: Dashboard/Renderer, evaluadores. UNA línea por fotograma analizado de detections.jsonl (mismos frame_id y timestamp_ms).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "video_id", "frame_id", "timestamp_ms", "restaurant", "tables"],
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
+    "video_id": { "$ref": "common.schema.json#/$defs/video_id" },
+    "frame_id": { "$ref": "common.schema.json#/$defs/frame_id" },
+    "timestamp_ms": { "$ref": "common.schema.json#/$defs/timestamp_ms" },
+    "evidence": {
+      "enum": ["ok", "no_data"],
+      "description": "'no_data' si el fotograma tenía frame_status=error: los estados se mantienen congelados. Por defecto 'ok'."
+    },
+    "restaurant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["people_visible", "people_at_tables", "people_unassigned", "tables_total", "tables_occupied", "occupancy_ratio"],
+      "properties": {
+        "people_visible": { "type": "integer", "minimum": 0, "description": "Detecciones de persona sobre el umbral en este fotograma." },
+        "people_at_tables": { "type": "integer", "minimum": 0, "description": "Personas con asignación CONFIRMADA a una mesa." },
+        "people_unassigned": { "type": "integer", "minimum": 0 },
+        "tables_total": { "type": "integer", "minimum": 0 },
+        "tables_occupied": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Mesas con status 'occupied' o 'possible_release' (sesión abierta)."
+        },
+        "occupancy_ratio": { "$ref": "common.schema.json#/$defs/ratio" }
+      }
+    },
+    "tables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["table_id", "status", "people_count", "raw_people_count", "track_ids", "session_id"],
+        "properties": {
+          "table_id": { "$ref": "common.schema.json#/$defs/table_id" },
+          "status": { "$ref": "common.schema.json#/$defs/table_status" },
+          "people_count": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Número de clientes ESTABILIZADO (0 mientras la mesa no esté confirmada como ocupada)."
+          },
+          "raw_people_count": { "type": "integer", "minimum": 0, "description": "Personas asociadas a la mesa en este fotograma, sin estabilizar." },
+          "track_ids": {
+            "type": "array",
+            "items": { "$ref": "common.schema.json#/$defs/track_id" },
+            "uniqueItems": true
+          },
+          "session_id": { "type": ["string", "null"] }
+        }
+      }
+    }
+  }
+}

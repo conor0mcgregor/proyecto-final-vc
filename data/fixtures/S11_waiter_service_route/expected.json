@@ -1,0 +1,26 @@
+{
+  "scenario": "S11_waiter_service_route",
+  "description": "Un camarero hace una ronda deteniéndose 4 s junto a las mesas vacías 2 y 3 y pasando por la 1 (2 clientes).",
+  "difficulty": "hard",
+  "tolerance_ms": 15000,
+  "tolerance_note": "Analytics confirma con retraso: comparar inicio/fin de sesión con esta tolerancia.",
+  "expected_sessions": [
+    {
+      "table_id": 1,
+      "start_ms": 0,
+      "end_ms": 100000,
+      "start_censored": true,
+      "end_censored": true,
+      "max_people": 2
+    }
+  ],
+  "tables_free_throughout": [
+    2,
+    3,
+    4
+  ],
+  "notes": [
+    "CASO DIFÍCIL conocido: un camarero parado ~4 s junto a una mesa vacía se parece a un cliente.",
+    "Con una confirmación de ocupación ≥ 5 s las mesas 2 y 3 no deben ocuparse; el margen es pequeño y es un buen caso para evaluar el filtro de personas en tránsito."
+  ]
+}

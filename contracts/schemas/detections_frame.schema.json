@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://restaurantvision.local/contracts/v1/detections_frame.schema.json",
+  "title": "C3 · DetectionsFrame (una línea de detections.jsonl)",
+  "description": "Productor: Computer Vision Service (INT2). Consumidores: Analytics, Dashboard/Renderer, evaluadores. UNA línea por fotograma ANALIZADO, incluidos los que no tienen detecciones. Los fotogramas omitidos por frame_stride no aparecen.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "video_id", "frame_id", "timestamp_ms", "frame_status", "detections"],
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
+    "video_id": { "$ref": "common.schema.json#/$defs/video_id" },
+    "frame_id": { "$ref": "common.schema.json#/$defs/frame_id" },
+    "timestamp_ms": { "$ref": "common.schema.json#/$defs/timestamp_ms" },
+    "frame_status": {
+      "enum": ["ok", "error"],
+      "description": "'error' = el fotograma no pudo decodificarse/procesarse: NO es evidencia de ausencia de personas. detections debe ir vacío."
+    },
+    "detections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["track_id", "class", "confidence", "bbox"],
+        "properties": {
+          "track_id": {
+            "oneOf": [{ "$ref": "common.schema.json#/$defs/track_id" }, { "type": "null" }],
+            "description": "null si el detector no asignó seguimiento a esta detección."
+          },
+          "class": { "const": "person" },
+          "confidence": { "$ref": "common.schema.json#/$defs/ratio" },
+          "bbox": { "$ref": "common.schema.json#/$defs/bbox" },
+          "posture": { "$ref": "common.schema.json#/$defs/posture" },
+          "posture_confidence": { "$ref": "common.schema.json#/$defs/ratio" },
+          "keypoints": {
+            "description": "Opcional. 17 puntos COCO [x, y, conf] normalizados, en el orden estándar de COCO-Pose.",
+            "type": "array",
+            "minItems": 17,
+            "maxItems": 17,
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                { "$ref": "common.schema.json#/$defs/norm_coord" },
+                { "$ref": "common.schema.json#/$defs/norm_coord" },
+                { "$ref": "common.schema.json#/$defs/ratio" }
+              ],
+              "minItems": 3,
+              "maxItems": 3
+            }
+          },
+          "interpolated": {
+            "type": "boolean",
+            "description": "true si la caja fue interpolada/predicha (no proviene de una detección del modelo en este fotograma). Por defecto false."
+          }
+        }
+      }
+    }
+  }
+}

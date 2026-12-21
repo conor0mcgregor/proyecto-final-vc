@@ -1,0 +1,23 @@
+{
+  "scenario": "S09_table_free_to_occupied",
+  "description": "La mesa 4 está libre y pasa a ocupada por 2 clientes (sesión sin fin dentro del vídeo).",
+  "difficulty": "easy",
+  "tolerance_ms": 15000,
+  "tolerance_note": "Analytics confirma con retraso: comparar inicio/fin de sesión con esta tolerancia.",
+  "expected_sessions": [
+    {
+      "table_id": 4,
+      "start_ms": 30000,
+      "end_ms": 80000,
+      "start_censored": false,
+      "end_censored": true,
+      "max_people": 2
+    }
+  ],
+  "tables_free_throughout": [
+    1,
+    2,
+    3
+  ],
+  "notes": []
+}
